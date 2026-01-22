@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks Event</title>
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1em 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    margin: 0;
+}
+
+#searchInput {
+    padding: 0.5em;
+    margin-top: 10px;
+    width: 80%;
+    max-width: 400px;
+    border: none;
+    border-radius: 5px;
+}
+
+#schedule {
+    padding: 20px;
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.talk, .break {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.talk h2, .break h2 {
+    color: #0056b3;
+    margin-top: 0;
+}
+
+.talk-meta {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.talk-meta span {
+    margin-right: 15px;
+}
+
+.talk-meta strong {
+    color: #333;
+}
+
+.talk-description {
+    line-height: 1.6;
+}
+
+.talk-categories span {
+    display: inline-block;
+    background-color: #e0e0e0;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-right: 5px;
+    font-size: 0.8em;
+    color: #555;
+}
+
+.break {
+    background-color: #e6f7ff;
+    border-color: #b3e0ff;
+    text-align: center;
+    
+}
+
+.break h2 {
+    color: #007bff;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Talks: A Day of Innovation</h1>
+        <input type="text" id="searchInput" placeholder="Search by category...">
+    </header>
+    <main id="schedule">
+        <!-- Schedule will be dynamically loaded here -->
+    </main>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const scheduleContainer = document.getElementById('schedule');
+    const searchInput = document.getElementById('searchInput');
+    let allTalks = [
+  {
+    "id": "talk1",
+    "title": "Introduction to AI in Software Engineering",
+    "speakers": ["Alice Johnson"],
+    "categories": ["AI", "Software Engineering"],
+    "duration": 60,
+    "description": "A deep dive into how Artificial Intelligence is transforming the landscape of software development and engineering practices.",
+    "startTime": "10:00 AM"
+  },
+  {
+    "id": "talk2",
+    "title": "Modern JavaScript Frameworks",
+    "speakers": ["Bob Williams", "Carol Davis"],
+    "categories": ["Web Development", "JavaScript", "Frontend"],
+    "duration": 60,
+    "description": "An overview of the most popular and emerging JavaScript frameworks, comparing their strengths and use cases.",
+    "startTime": "11:10 AM"
+  },
+  {
+    "id": "lunch",
+    "title": "Lunch Break",
+    "speakers": [],
+    "categories": [],
+    "duration": 60,
+    "description": "Enjoy a delicious lunch and network with fellow attendees.",
+    "startTime": "12:10 PM"
+  },
+  {
+    "id": "talk3",
+    "title": "Cloud Native Architectures",
+    "speakers": ["David Miller"],
+    "categories": ["Cloud", "Architecture", "DevOps"],
+    "duration": 60,
+    "description": "Exploring the principles and patterns of designing and building applications for the cloud.",
+    "startTime": "01:10 PM"
+  },
+  {
+    "id": "talk4",
+    "title": "Effective Unit Testing Strategies",
+    "speakers": ["Eve Brown"],
+    "categories": ["Testing", "Software Quality"],
+    "duration": 60,
+    "description": "Best practices and advanced techniques for writing effective and maintainable unit tests.",
+    "startTime": "02:20 PM"
+  },
+  {
+    "id": "talk5",
+    "title": "Data Science with Python",
+    "speakers": ["Frank White", "Grace Green"],
+    "categories": ["Data Science", "Python", "Machine Learning"],
+    "duration": 60,
+    "description": "An introduction to using Python for data analysis, machine learning, and statistical modeling.",
+    "startTime": "03:30 AM"
+  },
+  {
+    "id": "talk6",
+    "title": "Securing Your Web Applications",
+    "speakers": ["Henry Black"],
+    "categories": ["Security", "Web Development"],
+    "duration": 60,
+    "description": "Essential security practices and common vulnerabilities to protect your web applications.",
+    "startTime": "04:40 PM"
+  }
+];
+
+    // Function to render talks
+    function displayTalks(talksToDisplay) {
+        scheduleContainer.innerHTML = ''; // Clear previous content
+
+        talksToDisplay.forEach(talk => {
+            if (talk.id === 'lunch') {
+                const breakElement = document.createElement('div');
+                breakElement.classList.add('break');
+                breakElement.innerHTML = `
+                    <h2>${talk.title}</h2>
+                    <p>${talk.description}</p>
+                    <p>Time: ${talk.startTime}</p>
+                `;
+                scheduleContainer.appendChild(breakElement);
+            } else {
+                const talkElement = document.createElement('div');
+                talkElement.classList.add('talk');
+                talkElement.innerHTML = `
+                    <h2>${talk.title}</h2>
+                    <p class="talk-meta">
+                        <span><strong>Time:</strong> ${talk.startTime}</span>
+                        <span><strong>Speakers:</strong> ${talk.speakers.join(', ')}</span>
+                        <span><strong>Duration:</strong> ${talk.duration} min</span>
+                    </p>
+                    <p class="talk-description">${talk.description}</p>
+                    <p class="talk-categories">
+                        ${talk.categories.map(cat => `<span>${cat}</span>`).join('')}
+                    </p>
+                `;
+                scheduleContainer.appendChild(talkElement);
+            }
+        });
+    }
+
+    // Search functionality
+    searchInput.addEventListener('keyup', (event) => {
+        const searchTerm = event.target.value.toLowerCase();
+        const filteredTalks = allTalks.filter(talk =>
+            talk.categories.some(cat => cat.toLowerCase().includes(searchTerm)) ||
+            talk.title.toLowerCase().includes(searchTerm) ||
+            talk.speakers.some(speaker => speaker.toLowerCase().includes(searchTerm))
+        );
+        displayTalks(filteredTalks);
+    });
+
+    // Initial load
+    displayTalks(allTalks);
+});
+    </script>
+</body>
+</html>

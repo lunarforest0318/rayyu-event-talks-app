@@ -1,0 +1,65 @@
+[
+  {
+    "id": "talk1",
+    "title": "Introduction to AI in Software Engineering",
+    "speakers": ["Alice Johnson"],
+    "categories": ["AI", "Software Engineering"],
+    "duration": 60,
+    "description": "A deep dive into how Artificial Intelligence is transforming the landscape of software development and engineering practices.",
+    "startTime": "10:00 AM"
+  },
+  {
+    "id": "talk2",
+    "title": "Modern JavaScript Frameworks",
+    "speakers": ["Bob Williams", "Carol Davis"],
+    "categories": ["Web Development", "JavaScript", "Frontend"],
+    "duration": 60,
+    "description": "An overview of the most popular and emerging JavaScript frameworks, comparing their strengths and use cases.",
+    "startTime": "11:10 AM"
+  },
+  {
+    "id": "lunch",
+    "title": "Lunch Break",
+    "speakers": [],
+    "categories": [],
+    "duration": 60,
+    "description": "Enjoy a delicious lunch and network with fellow attendees.",
+    "startTime": "12:10 PM"
+  },
+  {
+    "id": "talk3",
+    "title": "Cloud Native Architectures",
+    "speakers": ["David Miller"],
+    "categories": ["Cloud", "Architecture", "DevOps"],
+    "duration": 60,
+    "description": "Exploring the principles and patterns of designing and building applications for the cloud.",
+    "startTime": "01:10 PM"
+  },
+  {
+    "id": "talk4",
+    "title": "Effective Unit Testing Strategies",
+    "speakers": ["Eve Brown"],
+    "categories": ["Testing", "Software Quality"],
+    "duration": 60,
+    "description": "Best practices and advanced techniques for writing effective and maintainable unit tests.",
+    "startTime": "02:20 PM"
+  },
+  {
+    "id": "talk5",
+    "title": "Data Science with Python",
+    "speakers": ["Frank White", "Grace Green"],
+    "categories": ["Data Science", "Python", "Machine Learning"],
+    "duration": 60,
+    "description": "An introduction to using Python for data analysis, machine learning, and statistical modeling.",
+    "startTime": "03:30 AM"
+  },
+  {
+    "id": "talk6",
+    "title": "Securing Your Web Applications",
+    "speakers": ["Henry Black"],
+    "categories": ["Security", "Web Development"],
+    "duration": 60,
+    "description": "Essential security practices and common vulnerabilities to protect your web applications.",
+    "startTime": "04:40 PM"
+  }
+]

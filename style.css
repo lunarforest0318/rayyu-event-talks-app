@@ -1,0 +1,90 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1em 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    margin: 0;
+}
+
+#searchInput {
+    padding: 0.5em;
+    margin-top: 10px;
+    width: 80%;
+    max-width: 400px;
+    border: none;
+    border-radius: 5px;
+}
+
+#schedule {
+    padding: 20px;
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.talk, .break {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.talk h2, .break h2 {
+    color: #0056b3;
+    margin-top: 0;
+}
+
+.talk-meta {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.talk-meta span {
+    margin-right: 15px;
+}
+
+.talk-meta strong {
+    color: #333;
+}
+
+.talk-description {
+    line-height: 1.6;
+}
+
+.talk-categories span {
+    display: inline-block;
+    background-color: #e0e0e0;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-right: 5px;
+    font-size: 0.8em;
+    color: #555;
+}
+
+.break {
+    background-color: #e6f7ff;
+    border-color: #b3e0ff;
+    text-align: center;
+}
+
+.break h2 {
+    color: #007bff;
+}
